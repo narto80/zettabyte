@@ -9,6 +9,12 @@ const numbers = [9, 6, 4, 2, 3, 5, 7, 0, 1];
 
 function result(numbers) {
   // Your Code Here
+
+  const n = numbers.length;
+  const expectedSum = (n * (n+1)) / 2;
+  const currentSum = numbers.reduce((a, b) => a + b);
+  return expectedSum - currentSum;
+
 }
 
 console.log(result(numbers));
