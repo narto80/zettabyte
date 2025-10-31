@@ -15,6 +15,18 @@ const data = [
 
 function result(data) {
   // Your Code Here
+
+  if (Array.isArray(data)) {
+    data.map(x => result(x));
+  } else if (data && typeof data === 'object') {
+    let entries = Object.entries(data)
+      .filter(([_, v]) => v !== null && v !== undefined)
+      .map(([k, v]) => [k, result(v)])
+
+    return Object.fromEntries(entries);
+  }
+
+  return data;
 }
 
 console.log(result(data));
