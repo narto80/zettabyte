@@ -16,12 +16,17 @@ const data = [
 function result(data) {
   // Your Code Here
 
+  let result = convert(data);
+  return result;
+}
+
+function convert(data) {
   if (Array.isArray(data)) {
-    data.map(x => result(x));
+    return data.map(x => convert(x));
   } else if (data && typeof data === 'object') {
     let entries = Object.entries(data)
       .filter(([_, v]) => v !== null && v !== undefined)
-      .map(([k, v]) => [k, result(v)])
+      .map(([k, v]) => [k, convert(v)])
 
     return Object.fromEntries(entries);
   }
